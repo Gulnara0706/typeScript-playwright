@@ -1,7 +1,4 @@
 # MR: <JIRA-ID> Краткое описание
-
-Ссылка на задачу: https://jira.quality-academy.ru/browse/<JIRA-ID>
-
 ## Что сделано
 - 
 

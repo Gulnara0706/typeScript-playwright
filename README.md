@@ -24,7 +24,7 @@
 
 ## Структура
 - `.githooks/` - версионируемые git-хуки (`commit-msg`, `pre-push`)
-- `scripts/setup-hooks.sh` — установка хуков
+- `scripts/setup-hooks.sh` - установка хуков
 - `.gitlab/` - шаблоны MR
 
 ## Правила веток, коммитов и MR
@@ -40,7 +40,7 @@
 
 ## Установка окружения и зависимостей
 - Зависимости в шаблон не включены. Устанавливайте Node.js и Playwright у себя локально
-- Подробная инструкция — в Confluence (раздел «Автотестирование JS + Playwright»): `https://confluence.quality-academy.ru/`
+- Подробная инструкция - в Confluence (раздел «Автотестирование JS + Playwright»): `https://confluence.quality-academy.ru/`
 
 ## Полезное
 - Дополнительные правила и примеры см. в `CONTRIBUTING.md`
