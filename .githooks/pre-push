@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+
+while read LOCAL_REF LOCAL_SHA REMOTE_REF REMOTE_SHA
+do
+  case "$REMOTE_REF" in
+    refs/heads/main|refs/heads/master)
+      if [ "$ALLOW_PUSH_TO_MAIN" != "1" ]; then
+        echo "\033[31m[pre-push] Запрещен пуш напрямую в $REMOTE_REF. Откройте MR из feature-ветки.\033[0m" 1>&2
+        echo "(для обхода установите ALLOW_PUSH_TO_MAIN=1, но это против правил курса)" 1>&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+BRANCH_REGEX='^(feat|fix|test|chore|docs|refactor|perf|ci|build|hw)/[A-Z][A-Z0-9]{1,9}-[0-9]+([-/][a-z0-9]+)*$'
+
+echo "$CURRENT_BRANCH" | grep -Eq "$BRANCH_REGEX"
+if [ $? -ne 0 ]; then
+  echo "\033[31m[pre-push] Некорректное имя ветки: $CURRENT_BRANCH\033[0m" 1>&2
+  echo "Ожидается: type/JIRA-123-korotkoe-opisanie" 1>&2
+  echo "Где type: feat|fix|test|chore|docs|refactor|perf|ci|build|hw" 1>&2
+  echo "Пример: hw/EDU-123-sprint-1" 1>&2
+  exit 1
+fi
+
+exit 0

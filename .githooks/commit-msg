@@ -1,0 +1,26 @@
+#!/bin/sh
+set -e
+
+MSG_FILE="$1"
+MSG_CONTENT=$(cat "$MSG_FILE")
+
+case "$MSG_CONTENT" in
+  Merge\ *) exit 0 ;;
+  Revert\ *) exit 0 ;;
+  "") echo "[commit-msg] Пустое сообщение коммита запрещено" 1>&2; exit 1 ;;
+
+esac
+
+JIRA_REGEX='[A-Z][A-Z0-9]{1,9}-[0-9]+'
+
+echo "$MSG_CONTENT" | grep -Eq "$JIRA_REGEX"
+if [ $? -ne 0 ]; then
+  echo "\033[31m[commit-msg] Требуется ID задачи Jira в сообщении коммита (например: EDU-123).\033[0m" 1>&2
+  echo "Примеры допустимых сообщений:" 1>&2
+  echo "  EDU-123: добавить smoke-тест авторизации" 1>&2
+  echo "  EDU-45 fix: стабилизировать ожидание загрузки страницы" 1>&2
+  echo "  FE-1001 test: добавить e2e для корзины" 1>&2
+  exit 1
+fi
+
+exit 0
