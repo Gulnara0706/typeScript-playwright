@@ -1,0 +1,1 @@
+const GIT = "Git lesson"
