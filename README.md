@@ -3,7 +3,7 @@
 Этот репозиторий - шаблон, который студенты форкают и ведут домашние задания.
 
 ## Как начать
-1. Сделайте форк репозитория: `templates/autotest-template` в GitLab
+1. Сделайте форк репозитория: `templates/autotest-template` в GitLab. [Инструкция как сделать в Confluence.](https://confluence.quality-academy.ru/pages/viewpage.action?pageId=1311529)
 2. Клонируйте свой форк по SSH:
    ```bash
    git clone git@gitlab.quality-academy.ru:students/auto_course/<ваш-репозиторий>.git
