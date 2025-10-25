@@ -40,7 +40,7 @@
 
 ## Установка окружения и зависимостей
 - Зависимости в шаблон не включены. Устанавливайте Node.js и Playwright у себя локально
-- Подробная инструкция - в Confluence (раздел «Автотестирование JS + Playwright»): `https://confluence.quality-academy.ru/`
+- Подробная инструкция - в Confluence (раздел «Гайды & Инструкции): `https://confluence.quality-academy.ru/display/auto/Webstorm`
 
 ## Полезное
 - Дополнительные правила и примеры см. в `CONTRIBUTING.md`
