@@ -7,13 +7,13 @@ MSG_CONTENT=$(cat "$MSG_FILE")
 case "$MSG_CONTENT" in
   Merge\ *) exit 0 ;;
   Revert\ *) exit 0 ;;
-  "") echo "[commit-msg] Пустое сообщение коммита запрещено" 1>&2; exit 1 ;;
+  "") printf "[commit-msg] Пустое сообщение коммита запрещено" 1>&2; exit 1 ;;
 
 esac
 
 JIRA_REGEX='[A-Z][A-Z0-9]{1,9}-[0-9]+'
 
-if ! echo "$MSG_CONTENT" | grep -Eq "$JIRA_REGEX"; then
+if ! printf "$MSG_CONTENT" | grep -Eq "$JIRA_REGEX"; then
   printf "[commit-msg] Требуется ID задачи Jira в сообщении коммита (например: EDU-123).\n" 1>&2
   printf "Примеры допустимых сообщений:\n" 1>&2
   printf "  EDU-123: добавить smoke-тест авторизации\n" 1>&2
