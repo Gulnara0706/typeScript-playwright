@@ -1,8 +1,8 @@
 const getTestStatus = (testName, isPassed) => {
   if (isPassed) {
-    console.log(`Test ${testName} is PASSED`);
+    return `Test ${testName} is PASSED`;
   } else {
-    console.log(`Test ${testName} is FAILED`);
+    return `Test ${testName} is FAILED`;
   }
 };
 
