@@ -17,4 +17,4 @@ userNames.shift();
 console.log(userNames);
 console.log(userNames.length);
 console.log(userNames[0]);
-console.log(userNames.slice(-1));
+console.log(userNames[userNames.length - 1]);
