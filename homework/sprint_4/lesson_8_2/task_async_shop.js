@@ -7,17 +7,22 @@ class AsyncShop {
     };
   }
   async checkAvailability(product) {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    if (product in this.stock) {
-      return this.stock[product];
-    } else {
-      throw new Error('Товар не найден');
-    }
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (product in this.stock) {
+          resolve(this.stock[product]);
+        } else {
+          reject(new Error('Товар не найден'));
+        }
+      }, 1000);
+    });
   }
 
   async buy(product, quantity) {
-    if (this.checkAvailability(product) <= quantity) {
-      console.log(`Заказ принят: ${quantity} * ${product}`);
+    const available = await this.checkAvailability(product);
+    if (available >= quantity) {
+      this.stock[product] -= quantity;
+      return `Заказ принят: ${quantity} * ${product}`;
     } else {
       throw new Error('Недостаточно товара на складе');
     }
@@ -46,22 +51,23 @@ async function main(product) {
   }
 }
 
-//main('grape');
-//main('apple');
-//main('apples');
-//main('orange');
+main('grape');
+main('apple');
+main('apples');
+main('orange');
 
-async function mainShop(product) {
+async function mainShop() {
   try {
-    await shop.processOrder(product);
+    const result = await shop.processOrder(order);
+    console.log(result);
     console.log('Заказ завершён успешно');
   } catch (error) {
-    console.log(error.message);
+    console.error('Ошибка при обработке заказа:', error.message);
   }
 }
 const order = {
-  apple: 3,
-  banana: 10,
-  orange: 10,
+  apple: 1,
+  banana: 0,
+  orange: 0,
 };
 mainShop(order);
