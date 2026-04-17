@@ -1,5 +1,1 @@
-export default {
-  testEnvironment: 'node',
-  extensionsToTreatAsEsm: ['.js'],
-  transform: {},
-};
+export default { testEnvironment: 'node' };
