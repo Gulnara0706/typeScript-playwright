@@ -1,1 +1,12 @@
-export default { testEnvironment: 'node' };
+export default {
+  presets: [
+    [
+      '@babel/preset-env',
+      {
+        targets: {
+          node: 'current',
+        },
+      },
+    ],
+  ],
+};
