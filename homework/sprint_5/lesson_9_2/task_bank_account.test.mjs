@@ -1,7 +1,6 @@
 import { BankAccount } from '../../sprint_4/lesson_7_2/task_bank_account.js';
 
 describe('Tests for BankAccount', function () {
-  let initialBalance;
   let account;
 
   test('Проверяем баланс', () => {
