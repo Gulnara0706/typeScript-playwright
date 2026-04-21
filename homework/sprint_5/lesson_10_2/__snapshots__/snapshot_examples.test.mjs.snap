@@ -1,0 +1,38 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`buildUser with toMatchSnapshot с property matchers buildUser with toMatchSnapshot с property matchers 1`] = `
+{
+  "createdAt": Any<Date>,
+  "id": Any<Number>,
+  "meta": {
+    "role": "customer",
+    "tags": [
+      "beta",
+      "email-confirmed",
+    ],
+  },
+  "name": "Anna",
+}
+`;
+
+exports[`formatDate formatDate with toMatchSnapshot 1`] = `"2021-01-08"`;
+
+exports[`renderCard with toMatchSnapshot renders card 1`] = `
+"User: Anna (id: 123)
+{
+  "id": 123,
+  "name": "Anna",
+  "createdAt": "2021-01-08",
+  "role": "customer",
+  "tags": [
+    "premium"
+  ]
+}"
+`;
+
+exports[`renderList with toMatchSnapshot renders list 1`] = `
+"List:
+1. apple
+2. banana
+3. cherry"
+`;
