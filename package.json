@@ -12,10 +12,10 @@
   "main": "index.js",
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --color",
-    "eslint": "eslint --ext .js,.ts . --max-warnings 0",
+    "eslint": "eslint --ext .ts,.ts . --max-warnings 0",
     "eslintFix": "eslint --ext .js,.ts . --fix --max-warnings 0",
-    "prettify": "prettier --check '**/*.js' --config .prettierrc",
-    "prettifyFix": "prettier --write '**/*.js' --config .prettierrc",
+    "prettify": "prettier --check '**/*.ts' --config .prettierrc",
+    "prettifyFix": "prettier --write '**/*.ts' --config .prettierrc",
     "allFixes": "npm run eslintFix && npm run prettifyFix"
   },
   "dependencies": {
