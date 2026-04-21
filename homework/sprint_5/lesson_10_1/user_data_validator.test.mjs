@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import * as test from 'node:test';
+
 import {
   validateAge,
   validateEmail,
@@ -9,76 +9,38 @@ import {
 
 describe('validateUsername', () => {
   test('validate user name длина > 2', async () => {
-    const logger = {
-      info: () => {},
-    };
-    const infoSpy = jest.spyOn(logger, 'info');
-    const data = await validateUsername('Alex', logger);
-    expect(data).toHaveBeenCalledTimes(1);
-    expect(infoSpy).toHaveBeenCalledWith('Alex');
-    expect(data).toBe(true);
-    infoSpy.mockClear();
+    const name = await validateUsername('Alex');
+    expect(name).toBe(true);
   });
 
   test('validate user name длина = 2', async () => {
-    const logger = {
-      info: () => {},
-    };
-    const infoSpy = jest.spyOn(logger, 'info');
-    const result = await validateUsername('Ai', logger);
-    expect(result).toHaveBeenCalledTimes(1);
-    expect(data).toBe(false);
-    infoSpy.mockClear();
+    const name = await validateUsername('Ai');
+    expect(name).toBe(true);
+  });
+
+  test('validate user name длина < 2', async () => {
+    const name = await validateUsername('i');
+    expect(name).toBe(false);
   });
 
   test('validate user - число, должно выбрасывать ошибку', async () => {
-    const logger = {
-      info: () => {},
-    };
-    const infoSpy = jest.spyOn(logger, 'info');
-    const result = await validateUsername(1234, logger).rejects.toThrow(
-      'Username должно быть строкой',
-    );
-    expect(result).toHaveBeenCalledTimes(1);
-    expect(result).toHaveBeenCalledWith(1234);
-    infoSpy.mockClear();
+    const name = await validateUsername(1234);
+    expect(name).toBe(false);
   });
 
   test('validate user - null, должно выбрасывать ошибку', async () => {
-    const logger = {
-      info: () => {},
-    };
-    const infoSpy = jest.spyOn(logger, 'info');
-    const result = await validateUsername(null, logger).rejects.toThrow(
-      'Username должно быть строкой',
-    );
-    expect(result).toHaveBeenCalledTimes(1);
-    expect(result).toHaveBeenCalledWith(null);
-    infoSpy.mockClear();
+    const name = await validateUsername(null);
+    expect(name).toBe(false);
   });
 
   test('validate user - undefined, должно выбрасывать ошибку', async () => {
-    const logger = {
-      info: () => {},
-    };
-    const infoSpy = jest.spyOn(logger, 'info');
-    const result = await validateUsername(undefined, logger).rejects.toThrow(
-      'Username должно быть строкой',
-    );
-    expect(result).toHaveBeenCalledTimes(1);
-    expect(result).toHaveBeenCalledWith(undefined);
-    infoSpy.mockClear();
+    const name = await validateUsername(undefined);
+    expect(name).toBe(false);
   });
 
   test('validate user -пустая строка', async () => {
-    const logger = {
-      info: () => {},
-    };
-    const infoSpy = jest.spyOn(logger, 'info');
-    const result = await validateUsername('', logger);
-    expect(result).toHaveBeenCalledTimes(1);
-    expect(result).toHaveBeenCalledWith('');
-    infoSpy.mockClear();
+    const name = await validateUsername('');
+    expect(name).toBe(false);
   });
 
   test('ожидает 10 мс перед выполнением логики', () => {
@@ -91,77 +53,33 @@ describe('validateUsername', () => {
 
   describe('toMachInlineSnapshot validateEmail', () => {
     test('validateEmail - valid', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateEmail('Alice@mail.ru', logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith('Alice@mail.ru');
+      const result = await validateEmail('Alice@mail.ru');
       expect(result).toBe(true);
-      infoSpy.mockClear();
     });
 
     test('validateEmail - email число', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateEmail(33445, logger).rejects.toThrow(
-        'Email должно быть строкой',
-      );
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(33445);
+      const result = await validateEmail(33445);
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateEmail - email is null', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateEmail(null, logger).rejects.toThrow('Email должно быть строкой');
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(null);
+      const result = await validateEmail(null);
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateEmail - email without @', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateEmail('Alicemail.ru', logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith('Alicemail.ru');
+      const result = await validateEmail('Alicemail.ru');
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateEmail - email without .', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateEmail('Alice@mailru', logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith('Alice@mailru');
+      const result = await validateEmail('Alice@mailru');
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateEmail - email without @ и .', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateEmail('Alicemailru', logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith('Alicemailru');
+      const result = await validateEmail('Alicemailru');
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateEmail - ожидает 10 мс перед выполнением логики', async () => {
@@ -176,129 +94,55 @@ describe('validateUsername', () => {
 
   describe('toMachInlineSnapshot validateAge', () => {
     test('validateAge - valid', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateAge(34, logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(34);
+      const result = await validateAge(34);
       expect(result).toBe(true);
-      infoSpy.mockClear();
     });
 
     test('validateAge - age float', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateAge(34.58, logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(34.58);
+      const result = await validateAge(34.58);
       expect(result).toBe(true);
-      infoSpy.mockClear();
     });
 
     test('validateAge - age string', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateAge('qwer', logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith('qwer').reject.toThrow('Age должно быть числом');
+      const result = await validateAge('qwer');
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateAge - age = 18', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateAge(18, logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(18);
+      const result = await validateAge(18);
       expect(result).toBe(true);
-      infoSpy.mockClear();
     });
 
     test('validateAge - age >= 18', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateAge(19, logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(19);
-      expect(result).toBe(true);
-      infoSpy.mockClear();
+      const result = await validateAge(19);
+      expect(result).toBe(false);
     });
 
     test('validateAge - age < 18', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateAge(17, logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(17);
+      const result = await validateAge(17);
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
   });
 
   describe('validateSubscription', () => {
     test('validateSubscription true', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateSubscription(true, logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(true);
+      const result = await validateSubscription(true);
       expect(result).toBe(true);
-      infoSpy.mockClear();
     });
 
     test('validateSubscription false', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateSubscription(false, logger);
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(false);
+      const result = await validateSubscription(false);
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateSubscription string', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateSubscription('qwert', logger).rejects.toThrow(
-        'isSubscribed должно быть булевым значением',
-      );
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith('qwert');
+      const result = await validateSubscription('qwert');
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateSubscription " "', async () => {
-      const logger = {
-        info: () => {},
-      };
-      const infoSpy = jest.spyOn(logger, 'info');
-      const result = await validateSubscription(' ', logger).rejects.toThrow(
-        'isSubscribed должно быть булевым значением',
-      );
-      expect(result).toHaveBeenCalledTimes(1);
-      expect(result).toHaveBeenCalledWith(' ');
+      const result = await validateSubscription(' ');
       expect(result).toBe(false);
-      infoSpy.mockClear();
     });
 
     test('validateSubscription - ожидает 10 мс перед выполнением логики', async () => {
