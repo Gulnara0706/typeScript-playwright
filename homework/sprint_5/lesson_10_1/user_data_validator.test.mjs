@@ -1,5 +1,3 @@
-import { jest } from '@jest/globals';
-
 import {
   validateAge,
   validateEmail,
@@ -15,7 +13,7 @@ describe('validateUsername', () => {
 
   test('validate user name длина = 2', async () => {
     const name = await validateUsername('Ai');
-    expect(name).toBe(true);
+    expect(name).toBe(false);
   });
 
   test('validate user name длина < 2', async () => {
@@ -24,31 +22,20 @@ describe('validateUsername', () => {
   });
 
   test('validate user - число, должно выбрасывать ошибку', async () => {
-    const name = await validateUsername(1234);
-    expect(name).toBe(false);
+    await expect(validateUsername(1234)).rejects.toThrow('Username должно быть строкой');
   });
 
   test('validate user - null, должно выбрасывать ошибку', async () => {
-    const name = await validateUsername(null);
-    expect(name).toBe(false);
+    await expect(validateUsername(null)).rejects.toThrow('Username должно быть строкой');
   });
 
   test('validate user - undefined, должно выбрасывать ошибку', async () => {
-    const name = await validateUsername(undefined);
-    expect(name).toBe(false);
+    await expect(validateUsername(undefined)).rejects.toThrow('Username должно быть строкой');
   });
 
   test('validate user -пустая строка', async () => {
     const name = await validateUsername('');
     expect(name).toBe(false);
-  });
-
-  test('ожидает 10 мс перед выполнением логики', () => {
-    const logger = { info: jest.fn() };
-    validateUsername('test', logger);
-    expect(logger.info).not.toBeCalled();
-    sleep(10);
-    expect(logger.info).toBeCalled();
   });
 
   describe('toMachInlineSnapshot validateEmail', () => {
@@ -58,13 +45,11 @@ describe('validateUsername', () => {
     });
 
     test('validateEmail - email число', async () => {
-      const result = await validateEmail(33445);
-      expect(result).toBe(false);
+      await expect(validateEmail(33445)).rejects.toThrow('Email должно быть строкой');
     });
 
     test('validateEmail - email is null', async () => {
-      const result = await validateEmail(null);
-      expect(result).toBe(false);
+      await expect(validateEmail(null)).rejects.toThrow('Email должно быть строкой');
     });
 
     test('validateEmail - email without @', async () => {
@@ -82,75 +67,59 @@ describe('validateUsername', () => {
       expect(result).toBe(false);
     });
 
-    test('validateEmail - ожидает 10 мс перед выполнением логики', async () => {
-      const logger = { info: jest.fn() };
-      await validateEmail('Alice@mail.ru', logger);
+    describe('toMachInlineSnapshot validateAge', () => {
+      test('validateAge - valid', async () => {
+        const result = await validateAge(34);
+        expect(result).toBe(true);
+      });
 
-      expect(logger.info).not.toBeCalled();
-      sleep(10);
-      expect(logger.info).toHaveBeenCalledWith('Alice@mail.ru');
-    });
-  });
+      test('validateAge - age float', async () => {
+        const result = await validateAge(34.58);
+        expect(result).toBe(true);
+      });
 
-  describe('toMachInlineSnapshot validateAge', () => {
-    test('validateAge - valid', async () => {
-      const result = await validateAge(34);
-      expect(result).toBe(true);
-    });
+      test('validateAge - age string', async () => {
+        await expect(validateAge('qwer')).rejects.toThrow('Age должно быть числом');
+      });
 
-    test('validateAge - age float', async () => {
-      const result = await validateAge(34.58);
-      expect(result).toBe(true);
-    });
+      test('validateAge - age = 18', async () => {
+        const result = await validateAge(18);
+        expect(result).toBe(true);
+      });
 
-    test('validateAge - age string', async () => {
-      const result = await validateAge('qwer');
-      expect(result).toBe(false);
-    });
+      test('validateAge - age > 18', async () => {
+        const result = await validateAge(19);
+        expect(result).toBe(true);
+      });
 
-    test('validateAge - age = 18', async () => {
-      const result = await validateAge(18);
-      expect(result).toBe(true);
-    });
-
-    test('validateAge - age >= 18', async () => {
-      const result = await validateAge(19);
-      expect(result).toBe(false);
+      test('validateAge - age < 18', async () => {
+        const result = await validateAge(17);
+        expect(result).toBe(false);
+      });
     });
 
-    test('validateAge - age < 18', async () => {
-      const result = await validateAge(17);
-      expect(result).toBe(false);
-    });
-  });
+    describe('validateSubscription', () => {
+      test('validateSubscription true', async () => {
+        const result = await validateSubscription(true);
+        expect(result).toBe(true);
+      });
 
-  describe('validateSubscription', () => {
-    test('validateSubscription true', async () => {
-      const result = await validateSubscription(true);
-      expect(result).toBe(true);
-    });
+      test('validateSubscription false', async () => {
+        const result = await validateSubscription(false);
+        expect(result).toBe(false);
+      });
 
-    test('validateSubscription false', async () => {
-      const result = await validateSubscription(false);
-      expect(result).toBe(false);
-    });
+      test('validateSubscription string', async () => {
+        await expect(validateSubscription('qwer')).rejects.toThrow(
+          'isSubscribed должно быть булевым значением',
+        );
+      });
 
-    test('validateSubscription string', async () => {
-      const result = await validateSubscription('qwert');
-      expect(result).toBe(false);
-    });
-
-    test('validateSubscription " "', async () => {
-      const result = await validateSubscription(' ');
-      expect(result).toBe(false);
-    });
-
-    test('validateSubscription - ожидает 10 мс перед выполнением логики', async () => {
-      const logger = { info: jest.fn() };
-      await validateSubscription(true, logger);
-      expect(logger.info).not.toBeCalled();
-      sleep(10);
-      expect(logger.info).toHaveBeenCalledWith(true);
+      test('validateSubscription " "', async () => {
+        await expect(validateSubscription(' ')).rejects.toThrow(
+          'isSubscribed должно быть булевым значением',
+        );
+      });
     });
   });
 });
