@@ -1,3 +1,3 @@
-const calculateDiscount = (price:   ,  discount:   ): number => {
-    return price - discount;
-}
+const calculateDiscount = (price: number, discount: number): number => {
+  return price - discount;
+};
