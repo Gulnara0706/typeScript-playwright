@@ -43,7 +43,7 @@ function parseToDo(input: unknown): TodoItem {
 
   const title: string = data.title;
 
-  let isCompleted: boolean = false;
+  let isCompleted: boolean = true;
   if ('isCompleted' in data && typeof data.isCompleted === 'boolean') {
     isCompleted = data.isCompleted;
   }
