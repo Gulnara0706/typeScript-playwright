@@ -11,12 +11,16 @@
   "author": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --color",
-    "eslint": "eslint --ext .ts,.ts . --max-warnings 0",
+    "eslint": "eslint --ext .js,.ts . --max-warnings 0",
     "eslintFix": "eslint --ext .js,.ts . --fix --max-warnings 0",
     "prettify": "prettier --check '**/*.ts' --config .prettierrc",
     "prettifyFix": "prettier --write '**/*.ts' --config .prettierrc",
-    "allFixes": "npm run eslintFix && npm run prettifyFix"
+    "allFixes": "npm run eslintFix && npm run prettifyFix",
+    "test": "npm run test:jest",
+    "test:jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js --color",
+    "test:pw": "playwright test",
+    "test:pw:debug": "playwright test --debug",
+    "test:pw:report": "playwright test --reporter=html"
   },
   "dependencies": {
     "acorn": "^8.16.0",
@@ -97,6 +101,7 @@
     "ignore": "^5.3.2",
     "import-fresh": "^3.3.1",
     "imurmurhash": "^0.1.4",
+    "install": "^0.13.0",
     "internal-slot": "^1.1.0",
     "is-array-buffer": "^3.0.5",
     "is-async-function": "^2.1.1",
@@ -197,7 +202,9 @@
   "devDependencies": {
     "@babel/core": "^7.29.0",
     "@babel/preset-env": "^7.29.2",
-    "@eslint/js": "^10.0.1",
+    "@eslint/js": "^9.39.4",
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
     "babel-jest": "^30.3.0",
     "eslint": "^9.39.4",
     "eslint-plugin-import": "^2.32.0",
