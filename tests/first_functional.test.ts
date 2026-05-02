@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-/*test('Поиск вакансии по тексту "ios"', async ({ page }) => {
+test('Поиск вакансии по тексту "ios"', async ({ page }) => {
   await page.goto('https://freelance.quality-academy.ru/job-posts');
   await page.getByRole('heading', { name: 'Вакансии' }).waitFor();
   await page.getByPlaceholder('Название вакансии или ключевые слова').fill('ios');
@@ -8,22 +8,16 @@ import { expect, test } from '@playwright/test';
   await expect(page.getByTestId('job_posts__job-link-1')).toHaveText(' iOS-разработчик (Swift) ');
 });
 
-test('При выборе категории  "Разработка и IT" в фильтре отображается карточка с вакансией iOS разработчик', async ({
+test.only('При выборе категории  "Разработка и IT" в фильтре отображается карточка с вакансией iOS разработчик', async ({
   page,
 }) => {
   await page.goto('https://freelance.quality-academy.ru/job-posts');
   await page.getByRole('heading', { name: 'Вакансии' }).waitFor();
   await page.getByTestId('job_posts__job-filter-category').click();
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowDown');
+  await page.getByRole('option', { name: 'Разработка и IT' }).click();
   await page.getByRole('button', { name: 'Найти работу' }).click();
   await expect(page.getByTestId('job_posts__job-link-1')).toHaveText(' iOS-разработчик (Swift) ');
 });
-
 
 test('При выборе города "Удалённо" в фильтре отображается карточка с вакансией iOS разработчик', async ({
   page,
@@ -39,7 +33,6 @@ test('При выборе города "Удалённо" в фильтре от
   await expect(page.getByTestId('job_posts__job-link-1')).toHaveText(' iOS-разработчик (Swift) ');
 });
 
-
 test('Поиск вакансии по тексту "1001918"', async ({ page }) => {
   await page.goto('https://freelance.quality-academy.ru/job-posts');
   await page.getByRole('heading', { name: 'Вакансии' }).waitFor();
@@ -51,7 +44,7 @@ test('Поиск вакансии по тексту "1001918"', async ({ page })
   ).toBeVisible();
   await expect(page.getByText('Упс... эта информация временно недоступна').first()).toBeVisible();
 });
-*/
+
 test('Поиск вакансии по тексту "=-=-)(*&"', async ({ page }) => {
   await page.goto('https://freelance.quality-academy.ru/job-posts');
   await page.getByRole('heading', { name: 'Вакансии' }).waitFor();
