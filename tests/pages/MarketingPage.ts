@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 
 export class MarketingPage {
   page: Page;
@@ -42,14 +42,14 @@ export class MarketingPage {
     this.ourServices = page.locator('.breadcrumb-item.active');
     this.inputSearch = page.getByTestId('services__services-filter-search');
     this.categories = page.locator('div.col-xl-auto .current').first();
-    this.subcategories = page.locator('div.col-xl-auto .current').nth(1);
-    this.sortDropdown = page.locator('div.col-xl-auto .current').nth(2);
-    this.sortByRating = page.locator('div.col-xl-auto .current').nth(4);
+    this.subcategories = page.locator('div').filter({ hasText: 'Подкатегории' });
+    this.sortDropdown = page.locator('div').filter({ hasText: 'По умолчанию' });
+    this.sortByRating = page.locator('div').filter({ hasText: 'По рейтингу' });
     this.serviceCard = page.locator('.service-card.bg-white');
     this.listOfCategories = page.locator('.select-dropdown.open');
     this.serviceNotFound = page.getByRole('heading', { name: 'Извините!! Услуга не найдена' });
     this.serviceNotFoundParagraph = page.locator('#nav-grid .mb-4');
-    this.imageServiceNotFound = page.getByAltText('listing-not-found').nth(0);
+    this.imageServiceNotFound = page.getByAltText('listing-not-found').first();
     this.cardPromotionInSearch = page.getByRole('link', {
       name: 'Продвижение в поисковых системах',
     });
@@ -66,30 +66,22 @@ export class MarketingPage {
     this.cardMaintainingSocialNetwork = page.getByRole('link', {
       name: 'Ведение социальных сетей',
     });
-    this.textInServiceCardFirst = page.locator('div#nav-grid h3.service-card-title').nth(0);
-    this.sortButtonSelectAToB = page.locator('.select-dropdown.open li.option').nth(1);
-    this.sortButtonSelectBToA = page.locator('.select-dropdown.open li.option').nth(2);
-    this.categoriesCurrent = page.locator('.custom-style-select  .current').nth(0);
-    this.cardImage = page.locator('.recently-view-card-img').nth(0);
-    this.cardImageBtnFavorite = page.locator('.service-card-wishlist-btn').nth(0);
-    this.cardPrice = page.locator('.service-card-price').nth(0);
-    this.cardTitle = page.locator('.service-card-title').nth(0);
-    this.cardRating = page.locator('.d-flex.align-items-center.gap-1').nth(0);
-    this.cardPhotoAuth = page.locator('.custom-reletive').nth(0);
-    this.cardNameAuthor = page.locator('.service-card .service-card-author-name').nth(0);
+    this.textInServiceCardFirst = page.locator('div#nav-grid h3.service-card-title').first();
+    this.sortButtonSelectAToB = page.locator('li').filter({ hasText: 'От А до Я (ВОЗР)' });
+    this.sortButtonSelectBToA = page.locator('li').filter({ hasText: 'От Я до А (УБЫВ)' });
+    this.categoriesCurrent = page.locator('.custom-style-select  .current').first();
+    this.cardImage = page.locator('.recently-view-card-img').first();
+    this.cardImageBtnFavorite = page.locator('.service-card-wishlist-btn').first();
+    this.cardPrice = page.locator('.service-card-price').first();
+    this.cardTitle = page.locator('.service-card-title').first();
+    this.cardRating = page.locator('.d-flex.align-items-center.gap-1').first();
+    this.cardPhotoAuth = page.locator('.custom-reletive').first();
+    this.cardNameAuthor = page.locator('.service-card .service-card-author-name').first();
     this.toastErrorIcon = page.locator('.toast.toast-error');
     this.toastErrorText = page.locator('.toast-message');
   }
 
   async fillSearchInput(search: string): Promise<void> {
     await this.inputSearch.fill(search);
-  }
-
-  async checkAllCategories(text: string): Promise<void> {
-    await expect(this.listOfCategories).toHaveText(text);
-  }
-
-  async checkTextFirstCard(text: string): Promise<void> {
-    await expect(this.textInServiceCardFirst).toHaveText(text);
   }
 }

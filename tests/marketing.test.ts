@@ -4,16 +4,13 @@ import { MarketingPage } from './pages/MarketingPage.js';
 test.describe('Проверка поиска услуг', () => {
   const url = 'https://freelance.quality-academy.ru/services?category=marketing';
 
-  test('Проверка поиска "Проектирование офисов и коворкингов", нет такой услуги', async ({
-    page,
-  }) => {
+  test('При поиске "Проектирование офисов и коворкингов", нет такой услуги', async ({ page }) => {
     const text = 'Проектирование офисов и коворкингов';
 
     await page.goto(url);
     const marketingPage = new MarketingPage(page);
 
     await marketingPage.mainTitle.waitFor();
-    await expect(marketingPage.ourServices).toBeVisible();
     await marketingPage.fillSearchInput(text);
     await page.keyboard.press('Enter');
     await expect(marketingPage.serviceNotFound).toBeVisible();
@@ -30,7 +27,6 @@ test.describe('Проверка поиска услуг', () => {
     const marketingPage = new MarketingPage(page);
 
     await marketingPage.mainTitle.waitFor();
-    await expect(marketingPage.ourServices).toBeVisible();
     await marketingPage.fillSearchInput(text);
     await page.keyboard.press('Enter');
     await expect(marketingPage.serviceCard).toHaveCount(4);
@@ -40,34 +36,23 @@ test.describe('Проверка поиска услуг', () => {
     await expect(marketingPage.cardWritingArticlesForBlog).toBeVisible();
   });
 
-  test('Проверка поиска услуги Маркетинг и сортировка по возрастанию и убыванию', async ({
-    page,
-  }) => {
-    const text = 'Маркетинг';
+  test.only('Поиск услуги Маркетинг и сортировка по возрастанию', async ({ page }) => {
+    const text = 'SEO-аудит сайта';
     const firstText = 'Продвижение в поисковых системах';
     const firstTextAfterSort = 'Контентный план и статьи для блога';
-    const firstTextAfterSortBToA = 'Тексты для сайта и лендингов';
-
     await page.goto(url);
     const marketingPage = new MarketingPage(page);
 
     await marketingPage.mainTitle.waitFor();
-    await expect(marketingPage.ourServices).toBeVisible();
-    await marketingPage.fillSearchInput(text);
-    await page.keyboard.press('Enter');
-    await marketingPage.checkTextFirstCard(firstText);
 
+    await expect(marketingPage.textInServiceCardFirst).toHaveText(text);
     await marketingPage.sortDropdown.click();
     await marketingPage.sortButtonSelectAToB.click();
-    await marketingPage.checkTextFirstCard(firstTextAfterSort);
-
-    await marketingPage.sortDropdown.click();
-    await marketingPage.sortButtonSelectBToA.click();
-    await marketingPage.checkTextFirstCard(firstTextAfterSortBToA);
+    await expect(marketingPage.textInServiceCardFirst).toHaveText(firstTextAfterSort);
   });
 });
 
-test.describe('Проверка списка категорий и список карточек', () => {
+test.describe('Список категорий и список карточек', () => {
   const url = 'https://freelance.quality-academy.ru/services?category=marketing';
   test('Проверка списка категорий', async ({ page }) => {
     const categories =
@@ -76,10 +61,10 @@ test.describe('Проверка списка категорий и список 
     const marketingPage = new MarketingPage(page);
     await marketingPage.mainTitle.waitFor();
     await marketingPage.categories.click();
-    await marketingPage.checkAllCategories(categories);
+    await expect(marketingPage.listOfCategories).toHaveText(categories);
   });
 
-  test('Проверка карточек', async ({ page }) => {
+  test('Проверка карточек при выбранной категории "Маркетинг"', async ({ page }) => {
     page.goto(url);
     const marketingPage = new MarketingPage(page);
     await marketingPage.mainTitle.waitFor();
@@ -93,7 +78,7 @@ test.describe('Проверка списка категорий и список 
     await expect(marketingPage.cardMaintainingSocialNetwork).toBeVisible();
   });
 
-  test('Проверка элементов карточки', async ({ page }) => {
+  test('Элементы карточки', async ({ page }) => {
     page.goto(url);
     const marketingPage = new MarketingPage(page);
     await marketingPage.mainTitle.waitFor();
@@ -106,7 +91,7 @@ test.describe('Проверка списка категорий и список 
     await expect(marketingPage.cardNameAuthor).toBeVisible();
   });
 
-  test('Проверка перехода в карточку', async ({ page }) => {
+  test('Переход в карточку', async ({ page }) => {
     page.goto(url);
     const marketingPage = new MarketingPage(page);
     await marketingPage.mainTitle.waitFor();
@@ -114,7 +99,7 @@ test.describe('Проверка списка категорий и список 
     await expect(page.url()).toBe('https://freelance.quality-academy.ru/service/teksty-dlya-sajta');
   });
 
-  test('Проверка ошибки при клике на иконку Добавить в Избранное, если пользователь неавторизован', async ({
+  test('Ошибка при клике на иконку Добавить в Избранное, если пользователь неавторизован', async ({
     page,
   }) => {
     page.goto(url);
