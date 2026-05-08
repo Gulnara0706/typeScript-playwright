@@ -43,7 +43,7 @@ export class MarketingPage {
     this.inputSearch = page.getByTestId('services__services-filter-search');
     this.categories = page.locator('div.col-xl-auto .current').first();
     this.subcategories = page.locator('div').filter({ hasText: 'Подкатегории' });
-    this.sortDropdown = page.locator('div').filter({ hasText: 'По умолчанию' });
+    this.sortDropdown = page.locator('span').filter({ hasText: 'По умолчанию' });
     this.sortByRating = page.locator('div').filter({ hasText: 'По рейтингу' });
     this.serviceCard = page.locator('.service-card.bg-white');
     this.listOfCategories = page.locator('.select-dropdown.open');

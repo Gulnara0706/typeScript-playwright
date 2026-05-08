@@ -36,14 +36,16 @@ test.describe('Проверка поиска услуг', () => {
     await expect(marketingPage.cardWritingArticlesForBlog).toBeVisible();
   });
 
-  test.only('Поиск услуги Маркетинг и сортировка по возрастанию', async ({ page }) => {
-    const text = 'SEO-аудит сайта';
-    const firstText = 'Продвижение в поисковых системах';
+  test('Поиск услуги Маркетинг и сортировка по возрастанию', async ({ page }) => {
+    const inputText = 'Маркетинг';
+    const text = 'Продвижение в поисковых системах';
     const firstTextAfterSort = 'Контентный план и статьи для блога';
     await page.goto(url);
     const marketingPage = new MarketingPage(page);
 
     await marketingPage.mainTitle.waitFor();
+    await marketingPage.fillSearchInput(inputText);
+    await page.keyboard.press('Enter');
 
     await expect(marketingPage.textInServiceCardFirst).toHaveText(text);
     await marketingPage.sortDropdown.click();
