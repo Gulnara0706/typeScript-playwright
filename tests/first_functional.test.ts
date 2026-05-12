@@ -8,7 +8,7 @@ test('Поиск вакансии по тексту "ios"', async ({ page }) => 
   await expect(page.getByTestId('job_posts__job-link-1')).toHaveText(' iOS-разработчик (Swift) ');
 });
 
-test.only('При выборе категории  "Разработка и IT" в фильтре отображается карточка с вакансией iOS разработчик', async ({
+test('При выборе категории  "Разработка и IT" в фильтре отображается карточка с вакансией iOS разработчик', async ({
   page,
 }) => {
   await page.goto('https://freelance.quality-academy.ru/job-posts');
@@ -25,10 +25,8 @@ test('При выборе города "Удалённо" в фильтре от
   await page.goto('https://freelance.quality-academy.ru/job-posts');
   await page.getByRole('heading', { name: 'Вакансии' }).waitFor();
   await page.getByTestId('job_posts__job-filter-city').click();
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
+  await page.getByTestId('job_posts__job-filter-city').selectOption({ label: 'Удаленно' });
   await page.getByRole('button', { name: 'Найти работу' }).click();
-  //await page.getByText('Удалённо').click();  не понимаю почему не кликает
   await page.locator('.custom-page-link.page-link').nth(3).click();
   await expect(page.getByTestId('job_posts__job-link-1')).toHaveText(' iOS-разработчик (Swift) ');
 });
