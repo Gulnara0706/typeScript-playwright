@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: './tests',
   //Глобальное время выполнения теста.
   //Нужно, чтобы избежать бесконечных ожиданий, но при этом учитывать медленные операции.
-  timeout: 30000,
+  timeout: 10000,
   /* Run tests in files in parallel */
   fullyParallel: true,
   //Настроим timeout для expect, чтобы тесты не падали слишком рано, если элемент загружается немного дольше.

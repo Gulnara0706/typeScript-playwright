@@ -1,0 +1,114 @@
+import { expect, test } from '@playwright/test';
+import { MarketingPage } from './pages/MarketingPage.js';
+
+test.describe('Проверка поиска услуг', () => {
+  const url = 'https://freelance.quality-academy.ru/services?category=marketing';
+
+  test('При поиске "Проектирование офисов и коворкингов", нет такой услуги', async ({ page }) => {
+    const text = 'Проектирование офисов и коворкингов';
+
+    await page.goto(url);
+    const marketingPage = new MarketingPage(page);
+
+    await marketingPage.mainTitle.waitFor();
+    await marketingPage.fillSearchInput(text);
+    await page.keyboard.press('Enter');
+    await expect(marketingPage.serviceNotFound).toBeVisible();
+    await expect(marketingPage.serviceNotFoundParagraph).toHaveText(
+      'Упс... эта информация временно недоступна',
+    );
+    await expect(marketingPage.imageServiceNotFound).toBeVisible();
+  });
+
+  test('Позитивная проверка поиска услуги Маркетинг', async ({ page }) => {
+    const text = 'Маркетинг';
+
+    await page.goto(url);
+    const marketingPage = new MarketingPage(page);
+
+    await marketingPage.mainTitle.waitFor();
+    await marketingPage.fillSearchInput(text);
+    await page.keyboard.press('Enter');
+    await expect(marketingPage.serviceCard).toHaveCount(4);
+    await expect(marketingPage.cardPromotionInSearch).toBeVisible();
+    await expect(marketingPage.cardTextForWebsite).toBeVisible();
+    await expect(marketingPage.cardContentPlanAndBlog).toBeVisible();
+    await expect(marketingPage.cardWritingArticlesForBlog).toBeVisible();
+  });
+
+  test('Поиск услуги Маркетинг и сортировка по возрастанию', async ({ page }) => {
+    const inputText = 'Маркетинг';
+    const text = 'Продвижение в поисковых системах';
+    const firstTextAfterSort = 'Контентный план и статьи для блога';
+    await page.goto(url);
+    const marketingPage = new MarketingPage(page);
+
+    await marketingPage.mainTitle.waitFor();
+    await marketingPage.fillSearchInput(inputText);
+    await page.keyboard.press('Enter');
+
+    await expect(marketingPage.textInServiceCardFirst).toHaveText(text);
+    await marketingPage.sortDropdown.click();
+    await marketingPage.sortButtonSelectAToB.click();
+    await expect(marketingPage.textInServiceCardFirst).toHaveText(firstTextAfterSort);
+  });
+});
+
+test.describe('Список категорий и список карточек', () => {
+  const url = 'https://freelance.quality-academy.ru/services?category=marketing';
+  test('Проверка списка категорий', async ({ page }) => {
+    const categories =
+      'Маркетинг (6)Все категорииМаркетинг (6)Архитектура (5)Дизайн (8)Нейросети (8)Бизнес (4)Разработка и IT (15)Фотография (4)Креативный дизайн (6)Программирование (6)Анимации (7)Маркетинг (4)Графический дизайн (4)';
+    page.goto(url);
+    const marketingPage = new MarketingPage(page);
+    await marketingPage.mainTitle.waitFor();
+    await marketingPage.categories.click();
+    await expect(marketingPage.listOfCategories).toHaveText(categories);
+  });
+
+  test('Проверка карточек при выбранной категории "Маркетинг"', async ({ page }) => {
+    page.goto(url);
+    const marketingPage = new MarketingPage(page);
+    await marketingPage.mainTitle.waitFor();
+    await expect(marketingPage.categoriesCurrent).toHaveText('Маркетинг (6)');
+    await expect(marketingPage.serviceCard).toHaveCount(6);
+    await expect(marketingPage.cardTextForWebsite).toBeVisible();
+    await expect(marketingPage.cardContentPlanAndBlog).toBeVisible();
+    await expect(marketingPage.cardWritingArticlesForBlog).toBeVisible();
+    await expect(marketingPage.cardWritingArticlesForBlog).toBeVisible();
+    await expect(marketingPage.cardSeoAudit).toBeVisible();
+    await expect(marketingPage.cardMaintainingSocialNetwork).toBeVisible();
+  });
+
+  test('Элементы карточки', async ({ page }) => {
+    page.goto(url);
+    const marketingPage = new MarketingPage(page);
+    await marketingPage.mainTitle.waitFor();
+    await expect(marketingPage.cardImage).toBeVisible();
+    await expect(marketingPage.cardImageBtnFavorite).toBeVisible();
+    await expect(marketingPage.cardPrice).toBeVisible();
+    await expect(marketingPage.cardTitle).toBeVisible();
+    await expect(marketingPage.cardRating).toBeVisible();
+    await expect(marketingPage.cardPhotoAuth).toBeVisible();
+    await expect(marketingPage.cardNameAuthor).toBeVisible();
+  });
+
+  test('Переход в карточку', async ({ page }) => {
+    page.goto(url);
+    const marketingPage = new MarketingPage(page);
+    await marketingPage.mainTitle.waitFor();
+    await marketingPage.cardTextForWebsite.click();
+    await expect(page.url()).toBe('https://freelance.quality-academy.ru/service/teksty-dlya-sajta');
+  });
+
+  test('Ошибка при клике на иконку Добавить в Избранное, если пользователь неавторизован', async ({
+    page,
+  }) => {
+    page.goto(url);
+    const marketingPage = new MarketingPage(page);
+    await marketingPage.mainTitle.waitFor();
+    await marketingPage.cardImageBtnFavorite.click();
+    await expect(marketingPage.toastErrorIcon).toBeVisible();
+    await expect(marketingPage.toastErrorText).toHaveText('Пожалуйста, войдите сначала');
+  });
+});
