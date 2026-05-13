@@ -12,7 +12,7 @@ export class Footer extends MarketingPage {
   categoriesOfServices: Locator;
 
   constructor(page: Page) {
-    super();
+    super(page);
     this.page = page;
     this.logoLink = page.locator('.d-block.mb-4');
     this.subscribeToNewsletter = page

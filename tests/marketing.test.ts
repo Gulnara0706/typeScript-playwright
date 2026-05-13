@@ -89,7 +89,7 @@ test.describe('Список категорий и список карточек'
     await expect(marketingPage.cardPrice).toBeVisible();
     await expect(marketingPage.cardTitle).toBeVisible();
     await expect(marketingPage.cardRating).toBeVisible();
-    await expect(marketingPage.cardPhotoAuth).toBeVisible();
+    await expect(marketingPage.cardFirstPhotoAuth).toBeVisible();
     await expect(marketingPage.cardNameAuthor).toBeVisible();
   });
 
