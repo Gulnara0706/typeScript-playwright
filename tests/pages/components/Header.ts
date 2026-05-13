@@ -1,7 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
-import { BasePage } from '../BasePage.js';
+import { ArchitecturePage } from '../ArchitecturePage.js';
 
-export class Header extends BasePage {
+export class Header extends ArchitecturePage {
   page: Page;
   logo: Locator;
   currency: Locator;
