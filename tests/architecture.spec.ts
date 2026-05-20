@@ -85,7 +85,7 @@ test.describe('Тесты для страницы Архитектура', () =>
     await expect(architecturePage.cardFirstNameAuth).toHaveText('Наталья Егорова');
   });
 
-  test.only('Поиск', async ({ page }) => {
+  test('Поиск', async ({ page }) => {
     const text = 'Озеленение';
 
     await page.goto(url);
