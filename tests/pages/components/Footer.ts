@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
+import { BasePage } from '../BasePage.js';
 
-export class Footer {
+export class Footer extends BasePage {
   page: Page;
   logoLink: Locator;
   subscribeToNewsletter: Locator;
@@ -12,6 +13,7 @@ export class Footer {
   submitSubsribeText: Locator;
 
   constructor(page: Page) {
+    super(page);
     this.page = page;
     this.logoLink = page.locator('.d-block.mb-4');
     this.subscribeToNewsletter = page

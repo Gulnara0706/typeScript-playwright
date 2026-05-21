@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
-import { MainPage } from './MainPage.js';
+import { BasePage } from './BasePage.js';
 
-export class ArchitecturePage extends MainPage {
+export class ArchitecturePage extends BasePage {
   page: Page;
   dropDownSubCategories: Locator;
   dropDownCommercialDesign: Locator;

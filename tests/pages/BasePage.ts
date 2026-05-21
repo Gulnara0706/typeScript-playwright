@@ -1,5 +1,4 @@
 import type { Locator, Page } from '@playwright/test';
-
 export class BasePage {
   page: Page;
   mainTitle: Locator;
