@@ -1,104 +1,97 @@
 import { expect, test } from '@playwright/test';
 import { ArchitecturePage } from './pages/ArchitecturePage.js';
+import { MainPage } from './pages/MainPage.js';
 
 test.describe('Тесты для страницы Архитектура', () => {
   const url = 'https://freelance.quality-academy.ru/services?category=architecture';
+  let architecturePage: ArchitecturePage;
+  let mainPage: MainPage;
 
-  test('Проверка основных элементов на странце', async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await expect(architecturePage.linkToMainPage).toBeVisible();
-    await expect(architecturePage.inputSearch).toBeVisible();
-    await expect(architecturePage.categories).toHaveText('Архитектура (5)');
-    await expect(architecturePage.subcategories).toBeVisible();
-    await expect(architecturePage.sortDropdown).toBeVisible();
-    await expect(architecturePage.sortText).toBeVisible();
-    await expect(architecturePage.sortByRating).toBeVisible();
+    architecturePage = new ArchitecturePage(page);
+    mainPage = new MainPage(page);
+  });
+
+  test.only('Проверка основных элементов на странце', async ({ page }) => {
+    await mainPage.mainTitle.waitFor();
+    await expect(mainPage.linkToMainPage).toBeVisible();
+    await expect(mainPage.inputSearch).toBeVisible();
+    await expect(mainPage.categories).toHaveText('Архитектура (5)');
+    await expect(mainPage.subcategories).toBeVisible();
+    await expect(mainPage.sortDropdown).toBeVisible();
+    await expect(mainPage.sortText).toBeVisible();
+    await expect(mainPage.sortByRating).toBeVisible();
   });
 
   test('Проверка первой карточки', async ({ page }) => {
-    await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await expect(architecturePage.imgFirstCard).toBeVisible();
-    await expect(architecturePage.cardImageBtnFavorite).toBeVisible();
-    await expect(architecturePage.priceFirstCard).toHaveText('15,000.00 ₽');
-    await expect(architecturePage.textInServiceCardFirst).toHaveText(
+    await mainPage.mainTitle.waitFor();
+    await expect(mainPage.imgFirstCard).toBeVisible();
+    await expect(mainPage.cardImageBtnFavorite).toBeVisible();
+    await expect(mainPage.priceFirstCard).toHaveText('15,000.00 ₽');
+    await expect(mainPage.textInServiceCardFirst).toHaveText(
       'Озеленение и благоустройство придомовой территории',
     );
-    await expect(architecturePage.cardFirstPhotoAuth).toBeVisible();
-    await expect(architecturePage.cardFirstNameAuth).toHaveText('Лилия Крюкова');
-    await expect(architecturePage.verifiedBadgeFirstCard).toBeVisible();
+
+    await expect(mainPage.cardFirstPhotoAuth).toBeVisible();
+    await expect(mainPage.cardFirstNameAuth).toHaveText('Лилия Крюкова');
+    await expect(mainPage.verifiedBadgeFirstCard).toBeVisible();
   });
 
   test('Проверка количества карточек на странице', async ({ page }) => {
-    await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await expect(architecturePage.serviceCard).toHaveCount(5);
+    await mainPage.mainTitle.waitFor();
+    await expect(mainPage.serviceCard).toHaveCount(5);
   });
 
   test('Переход на страницу услуги при клике на название услуги', async ({ page }) => {
-    await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await architecturePage.textInServiceCardFirst.click();
+    await mainPage.mainTitle.waitFor();
+    await mainPage.textInServiceCardFirst.click();
     await expect(page.url()).toBe(
       'https://freelance.quality-academy.ru/service/ozelenenie-i-blagoustrojstvo-territorii',
     );
   });
 
   test('Переход в профиль автора при клике на его имя в карточке', async ({ page }) => {
-    await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await architecturePage.cardFirstNameAuth.click();
+    await mainPage.mainTitle.waitFor();
+    await mainPage.cardFirstNameAuth.click();
     await expect(page.url()).toBe('https://freelance.quality-academy.ru/freelancer/lkryukova');
   });
 
   test('Проверка списка подкатегорийи его длины', async ({ page }) => {
-    await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await architecturePage.subcategories.click();
+    await mainPage.mainTitle.waitFor();
+    await mainPage.subcategories.click();
     await expect(architecturePage.dropDownSubCategories).toBeVisible();
     await expect(architecturePage.dropDownLandscapeArchitecture).toBeVisible();
     await expect(architecturePage.dropDownInteriorDesign).toBeVisible();
     await expect(architecturePage.dropDownCommercialDesign).toBeVisible();
-    await expect(architecturePage.listOfSubCategories).toHaveCount(4);
+    await expect(mainPage.listOfSubCategories).toHaveCount(4);
   });
 
   test('Сортировка по "Рекомендуемые"', async ({ page }) => {
-    await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await expect(architecturePage.textInServiceCardFirst).toHaveText(
+    await mainPage.mainTitle.waitFor();
+    await expect(mainPage.textInServiceCardFirst).toHaveText(
       'Озеленение и благоустройство придомовой территории',
     );
-    await expect(architecturePage.cardFirstNameAuth).toHaveText('Лилия Крюкова');
-    await architecturePage.sortByRating.click();
-    await architecturePage.sortByRecommended.click();
-    await expect(architecturePage.textInServiceCardFirst).toHaveText(
+    await expect(mainPage.cardFirstNameAuth).toHaveText('Лилия Крюкова');
+    await mainPage.sortByRating.click();
+    await mainPage.sortByRecommended.click();
+    await expect(mainPage.textInServiceCardFirst).toHaveText(
       'Архитектурный дизайн коммерческих помещений и зданий',
     );
-    await expect(architecturePage.cardFirstNameAuth).toHaveText('Наталья Егорова');
+    await expect(mainPage.cardFirstNameAuth).toHaveText('Наталья Егорова');
   });
 
   test('Поиск', async ({ page }) => {
     const text = 'Озеленение';
-
-    await page.goto(url);
-    const architecturePage = new ArchitecturePage(page);
-    await architecturePage.mainTitle.waitFor();
-    await architecturePage.fillSearchInput(text);
+    await mainPage.mainTitle.waitFor();
+    await mainPage.fillSearchInput(text);
     await page.keyboard.press('Enter');
-    await expect(architecturePage.serviceCard).toHaveCount(1);
-    await expect(architecturePage.priceFirstCard).toHaveText('15,000.00 ₽');
-    await expect(architecturePage.textInServiceCardFirst).toHaveText(
+    await expect(mainPage.serviceCard).toHaveCount(1);
+    await expect(mainPage.priceFirstCard).toHaveText('15,000.00 ₽');
+    await expect(mainPage.textInServiceCardFirst).toHaveText(
       'Озеленение и благоустройство придомовой территории',
     );
-    await expect(architecturePage.cardFirstPhotoAuth).toBeVisible();
-    await expect(architecturePage.cardFirstNameAuth).toHaveText('Лилия Крюкова');
+    await expect(mainPage.cardFirstPhotoAuth).toBeVisible();
+    await expect(mainPage.cardFirstNameAuth).toHaveText('Лилия Крюкова');
   });
 });

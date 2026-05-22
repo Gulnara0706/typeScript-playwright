@@ -1,7 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
-import { BasePage } from '../BasePage.js';
 
-export class Header extends BasePage {
+export class Header {
   page: Page;
   logo: Locator;
   currency: Locator;
@@ -24,7 +23,6 @@ export class Header extends BasePage {
   dropDownFAQ: Locator;
 
   constructor(page: Page) {
-    super(page);
     this.page = page;
     this.logo = page.getByTestId('home__nav-logo');
     this.currency = page.getByTestId('home__currency-form');
