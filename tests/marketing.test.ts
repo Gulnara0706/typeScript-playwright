@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { MarketingPage } from './pages/MarketingPage.js';
 
+//не тратится время на повтор успешной проверки всех тестов
+//подходит для временных сбоев (сеть, база данных)
 test.describe('Проверка поиска услуг', () => {
+  test.describe.configure({ retries: 2 });
   const url = 'https://freelance.quality-academy.ru/services?category=marketing';
 
   test('При поиске "Проектирование офисов и коворкингов", нет такой услуги', async ({ page }) => {
