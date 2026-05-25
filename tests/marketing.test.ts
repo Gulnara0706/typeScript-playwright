@@ -2,7 +2,10 @@ import { expect, test } from '@playwright/test';
 import { MainPage } from './pages/MainPage.js';
 import { MarketingPage } from './pages/MarketingPage.js';
 
+//не тратится время на повтор успешной проверки всех тестов
+//подходит для временных сбоев (сеть, база данных)
 test.describe('Проверка поиска услуг', () => {
+  test.describe.configure({ retries: 2 });
   const url = 'https://freelance.quality-academy.ru/services?category=marketing';
   let marketingPage: MarketingPage;
   let mainPage: MainPage;
