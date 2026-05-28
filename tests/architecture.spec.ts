@@ -13,7 +13,7 @@ test.describe('Тесты для страницы Архитектура', () =>
     mainPage = new MainPage(page);
   });
 
-  test.only('Проверка основных элементов на странце', async ({ page }) => {
+  test('Проверка основных элементов на странце', async ({ page }) => {
     await mainPage.mainTitle.waitFor();
     await expect(mainPage.linkToMainPage).toBeVisible();
     await expect(mainPage.inputSearch).toBeVisible();
